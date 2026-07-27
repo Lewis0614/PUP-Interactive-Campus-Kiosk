@@ -1,0 +1,6 @@
+{
+  "name": "PUP Campus Kiosk",
+  "description": "An interactive campus information system and vicinity map kiosk for the Polytechnic University of the Philippines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
