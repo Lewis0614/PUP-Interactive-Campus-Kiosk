@@ -202,8 +202,8 @@ export default function App() {
         {/* Right Search and Utilities */}
         <div className="flex items-center gap-3 ml-auto lg:ml-0" ref={dropdownRef}>
           {/* Header Search Box with Droplist suggestions */}
-          <div className="relative hidden sm:block w-64 md:w-80">
-            <Search className="absolute left-3.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-neutral-400" />
+          <div className="relative hidden sm:block w-64 md:w-80" id="header-search-container">
+            <Search className="absolute left-3.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-neutral-400 search-icon" />
             <input
               type="text"
               placeholder={currText.searchPlace}
@@ -213,11 +213,11 @@ export default function App() {
                 setShowSearchDropdown(true);
               }}
               onFocus={() => setShowSearchDropdown(true)}
-              className="w-full pl-9 pr-4 py-2 bg-neutral-100 hover:bg-neutral-200/40 border border-neutral-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-pup-maroon/20 focus:bg-white focus:border-pup-maroon transition-all"
+              className="header-search-input w-full pl-9 pr-4 py-2 bg-white border border-neutral-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-pup-maroon/20 focus:bg-white focus:border-pup-maroon transition-all"
             />
             {showSearchDropdown && searchQuery && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-neutral-200 rounded-xl shadow-xl overflow-hidden z-50 max-h-60 overflow-y-auto">
-                <div className="bg-neutral-50 px-3 py-1.5 border-b border-neutral-100 text-[10px] font-bold text-neutral-400 uppercase tracking-widest">
+              <div className="header-search-dropdown absolute top-full left-0 right-0 mt-2 bg-white border border-neutral-200 rounded-xl shadow-xl overflow-hidden z-50 max-h-60 overflow-y-auto">
+                <div className="dropdown-header bg-neutral-50 px-3 py-1.5 border-b border-neutral-100 text-[10px] font-bold text-neutral-400 uppercase tracking-widest">
                   Landmarks & Locations
                 </div>
                 {searchResults.length > 0 ? (
@@ -225,19 +225,19 @@ export default function App() {
                     <button
                       key={loc.id}
                       onClick={() => handleSearchResultClick(loc)}
-                      className="w-full flex items-center justify-between px-3.5 py-2 hover:bg-pup-gold-light/40 text-left text-xs transition-colors border-b border-neutral-50 last:border-0"
+                      className="dropdown-item w-full flex items-center justify-between px-3.5 py-2 text-left text-xs transition-colors border-b border-neutral-50 last:border-0"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="w-5 h-5 bg-pup-maroon/10 text-pup-maroon text-[10px] font-extrabold rounded-full flex items-center justify-center">
+                        <span className="dropdown-item-num w-5 h-5 bg-pup-maroon/10 text-pup-maroon text-[10px] font-extrabold rounded-full flex items-center justify-center">
                           {loc.num}
                         </span>
-                        <span className="font-semibold text-neutral-700">{loc.name}</span>
+                        <span className="dropdown-item-name font-semibold">{loc.name}</span>
                       </div>
-                      <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
+                      <ChevronRight className="dropdown-item-chevron w-3.5 h-3.5 text-neutral-400" />
                     </button>
                   ))
                 ) : (
-                  <div className="p-3 text-center text-neutral-400 text-xs">No matches found.</div>
+                  <div className="dropdown-no-results p-3 text-center text-neutral-400 text-xs">No matches found.</div>
                 )}
               </div>
             )}

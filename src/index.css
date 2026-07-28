@@ -115,3 +115,73 @@ h1, h2, h3, h4, h5, h6 {
 ::-webkit-scrollbar-thumb:hover {
   background: #a8a8a8;
 }
+
+/* Header Search Overrides to prevent White-on-White text and dropdown suggestions issues */
+
+#main-header .header-search-input {
+  background-color: #FFFFFF !important;
+  color: #1F2937 !important;
+  caret-color: #1F2937 !important;
+}
+
+#main-header .header-search-input::placeholder {
+  color: #9CA3AF !important;
+  opacity: 1 !important;
+}
+
+/* Force dark text and overrides for icon inside search box */
+#main-header .search-icon {
+  color: #9CA3AF !important;
+}
+
+/* Suggestions Dropdown and item list custom styles */
+#main-header .header-search-dropdown {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+}
+
+#main-header .dropdown-header {
+  background-color: #F9FAFB !important;
+  color: #6B7280 !important;
+  border-bottom: 1px solid #F3F4F6 !important;
+}
+
+#main-header .dropdown-item {
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #F3F4F6 !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+#main-header .dropdown-item:hover {
+  background-color: #FDF2F2 !important; /* light maroon hover bg */
+}
+
+#main-header .dropdown-item-num {
+  background-color: rgba(128, 0, 0, 0.1) !important;
+  color: #800000 !important;
+}
+
+#main-header .dropdown-item-name {
+  color: #111827 !important;
+}
+
+#main-header .dropdown-item:hover .dropdown-item-name {
+  color: #800000 !important;
+}
+
+#main-header .dropdown-item-chevron {
+  color: #9CA3AF !important;
+}
+
+#main-header .dropdown-item:hover .dropdown-item-chevron {
+  color: #800000 !important;
+}
+
+#main-header .dropdown-no-results {
+  color: #6B7280 !important;
+  background-color: #FFFFFF !important;
+}
